@@ -10,7 +10,7 @@ export function Hero() {
     <section className="relative overflow-hidden pt-28 pb-16 sm:pt-36 sm:pb-24">
       <div className="animate-aurora absolute -left-32 top-10 size-[28rem] rounded-full bg-lav blur-[100px]" aria-hidden />
       <div className="animate-aurora absolute -right-24 top-40 size-[22rem] rounded-full bg-peach blur-[100px] [animation-delay:-8s]" aria-hidden />
-      <Container className="relative grid items-center gap-12 lg:grid-cols-[1.1fr_1fr] lg:gap-8">
+      <Container className="relative grid grid-cols-[minmax(0,1fr)] items-center gap-12 lg:grid-cols-[1.1fr_1fr] lg:gap-8">
         <div>
           <p className="animate-rise inline-flex items-center gap-2 rounded-full border border-line bg-white px-4 py-1.5 text-xs font-semibold text-ink/80">
             <span className="relative flex size-2"><span className="animate-ring absolute inset-0 rounded-full bg-coral" /><span className="relative size-2 rounded-full bg-coral" /></span>
@@ -30,7 +30,7 @@ export function Hero() {
             {trust.map((t) => (<li key={t} className="flex items-start gap-2"><Check className="mt-0.5 size-5 shrink-0 text-mint" />{t}</li>))}
           </ul>
         </div>
-        <div className="animate-rise [--d:300ms]"><HeroVisual /></div>
+        <div className="min-w-0 animate-rise [--d:300ms]"><HeroVisual /></div>
       </Container>
     </section>
   );
