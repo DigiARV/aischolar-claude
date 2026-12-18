@@ -26,7 +26,7 @@ export function ProgramCard({ p }: { p: Program }) {
               {p.priceInr ? inr(p.priceInr) : "Free"}
               {p.priceUsd && <span className="ml-1.5 text-sm font-semibold text-muted">({usd(p.priceUsd)})</span>}
             </p>
-            <CheckoutButton program={p.id} name={p.name} label="Enroll" size="sm" />
+            <CheckoutButton program={p.id} name={p.name} label="Enroll" waitlistLabel="Join waitlist" size="sm" />
           </div>
           <Link href={`/${p.slug}`} className="text-sm font-semibold underline underline-offset-4">See what you&apos;ll learn</Link>
         </div>
