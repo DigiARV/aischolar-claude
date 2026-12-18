@@ -68,13 +68,13 @@ export const pricingIntro = {
 
 export const costStrip = {
   eyebrow: "Put it in perspective",
-  title: "About ₹55 a day. Less than a movie ticket.",
+  title: "About ₹55 a day. Less than a café coffee.",
   items: [
-    { label: "Dinner out for two", value: "~₹1,500", unit: "one evening", amount: 1500 },
-    { label: "One movie ticket", value: "~₹300", unit: "one show", amount: 300 },
+    { label: "One food delivery order", value: "~₹400", unit: "one meal", amount: 400 },
+    { label: "One café coffee", value: "~₹200", unit: "one cup", amount: 200 },
     { label: "AI Master Class", value: "≈₹55", unit: "a day, for 6 months", amount: 55, highlight: true },
   ],
-  note: "Rough prices in a big Indian city. ₹9,999 ÷ about 182 days ≈ ₹55.",
+  note: "Rough café and delivery prices in a big Indian city. ₹9,999 ÷ about 182 days ≈ ₹55.",
 };
 
 export const miniIntro = {
