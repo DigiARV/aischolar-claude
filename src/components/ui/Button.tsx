@@ -8,7 +8,7 @@ const styles: Record<Variant, string> = {
   dark: "bg-ink text-bg",
   mint: "bg-mint text-ink",
 };
-const sizes = { md: "min-h-12 px-5 text-[15px]", sm: "min-h-10 px-4 text-sm", lg: "min-h-14 px-7 text-base sm:text-lg" };
+const sizes = { md: "min-h-12 px-5 text-[15px]", sm: "min-h-11 px-4 text-sm", lg: "min-h-14 px-7 text-base sm:text-lg" };
 
 export const buttonClass = (variant: Variant = "primary", size: keyof typeof sizes = "md", extra = "") =>
   `inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-[14px] border-2 border-ink font-semibold shadow-brut transition-[transform,box-shadow] duration-150 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[6px_6px_0_var(--ink)] active:translate-x-0.5 active:translate-y-0.5 active:shadow-brut-sm disabled:opacity-60 ${styles[variant]} ${sizes[size]} ${extra}`;

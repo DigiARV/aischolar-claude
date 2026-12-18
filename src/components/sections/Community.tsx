@@ -15,7 +15,7 @@ export function Community() {
           {url ? (
             <Button href={url} variant="dark" size="lg" className="mt-8" track="community_join"><Icon name="whatsapp" className="size-5" />{community.cta}</Button>
           ) : (
-            <p className="mt-8 rounded-xl border-2 border-dashed border-ink bg-surface p-4 font-semibold">{community.pending} <a href="/bootcamp" className="underline">Register free</a></p>
+            <p className="mt-8 rounded-xl border-2 border-dashed border-ink bg-surface p-4 font-semibold">{community.pending} <a href="/bootcamp" className="tap underline">Register free</a></p>
           )}
         </div>
         <ChatMock />

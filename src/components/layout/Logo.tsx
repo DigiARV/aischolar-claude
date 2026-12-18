@@ -8,7 +8,7 @@ export const LogoMark = ({ className = "size-9" }: { className?: string }) => (
 );
 
 export const Logo = ({ light = false }: { light?: boolean }) => (
-  <Link href="/" className="inline-flex items-center gap-2.5" aria-label={`${site.name} home`}>
+  <Link href="/" className="inline-flex min-h-11 items-center gap-2.5" aria-label={`${site.name} home`}>
     <LogoMark />
     <span className={`font-display text-xl font-extrabold tracking-tight ${light ? "text-bg" : "text-ink"}`}>
       stepUp<span className={light ? "text-coral" : "text-[#c43d1b]"}>with</span>AI

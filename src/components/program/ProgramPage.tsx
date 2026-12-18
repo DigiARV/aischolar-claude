@@ -43,7 +43,7 @@ export function ProgramPage({ id }: { id: ProgramId }) {
               </div>
               {isMaster && <p className="mt-1 text-sm text-muted">Intro price · 7-day refund</p>}
               <CheckoutButton program={p.id} name={p.name} label={isMaster ? "Join the Master Class" : "Enroll now"} size="lg" className="mt-5 w-full" />
-              <p className="mt-3 text-center text-sm text-muted">Questions? <a className="underline" href="/contact">Talk to us</a></p>
+              <p className="mt-3 text-center text-sm text-muted">Questions? <a className="tap underline" href="/contact">Talk to us</a></p>
             </div>
           </Reveal>
         </Container>

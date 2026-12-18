@@ -47,6 +47,8 @@ html.lenis, html.lenis body { height: auto; }
 
 /* Building blocks (in the components layer so Tailwind utilities can override them) */
 @layer components {
+/* Inline links: grow the tap area to 44px+ without changing line layout. */
+.tap { padding-block: 0.8125rem; }
 .box { background: var(--surface); border: 2px solid var(--ink); border-radius: var(--radius); box-shadow: var(--shadow); }
 .lift { transition: transform .2s ease, box-shadow .2s ease; will-change: transform; }
 .lift:hover { transform: translate(-3px, -3px); box-shadow: var(--shadow-lg); }

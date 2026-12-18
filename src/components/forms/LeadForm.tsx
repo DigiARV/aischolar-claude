@@ -76,7 +76,7 @@ export function LeadForm({ kind, program, source }: { kind: Kind; program?: stri
       <div aria-hidden className="absolute -left-[9999px]"><label>Company<input name="company" tabIndex={-1} autoComplete="off" /></label></div>
       <label className="flex items-start gap-3 text-sm">
         <input name="consent" type="checkbox" className="mt-0.5 size-5 shrink-0 accent-[var(--coral)]" {...a("consent")} />
-        <span>{copy[kind].consent} See our <a href="/privacy" className="font-semibold underline">privacy policy</a>.</span>
+        <span>{copy[kind].consent} See our <a href="/privacy" className="tap font-semibold underline">privacy policy</a>.</span>
       </label>
       {err("consent")}
       <button type="submit" disabled={status === "sending"} className={buttonClass("primary", "lg", "w-full sm:w-auto")}>
@@ -85,7 +85,7 @@ export function LeadForm({ kind, program, source }: { kind: Kind; program?: stri
       <div aria-live="polite">
         {status === "not_configured" && (
           <p className="rounded-xl border-2 border-dashed border-ink bg-tint-amber p-3 text-sm font-semibold">
-            Sign-ups aren&apos;t connected yet, so nothing was saved. Please email us at <a className="underline" href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a> ({site.contactEmail}).
+            Sign-ups aren&apos;t connected yet, so nothing was saved. Please email us at <a className="tap underline" href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a> ({site.contactEmail}).
           </p>
         )}
         {status === "error" && <p className="text-sm font-semibold text-[#b42318]">Something went wrong. Please try again, or email {site.contactEmail}.</p>}

@@ -21,6 +21,7 @@ export function HowItWorks() {
           <m.path d="M0 2H100" stroke="var(--coral)" strokeWidth="3" vectorEffect="non-scaling-stroke" style={{ pathLength: len }} />
         </svg>
         <svg aria-hidden className="absolute bottom-10 left-[2.15rem] top-10 w-4 md:hidden" viewBox="0 0 4 100" preserveAspectRatio="none">
+          <path d="M2 0V100" stroke="var(--ink)" strokeOpacity=".15" strokeWidth="2" strokeDasharray="2 2" vectorEffect="non-scaling-stroke" />
           <m.path d="M2 0V100" stroke="var(--coral)" strokeWidth="3" vectorEffect="non-scaling-stroke" style={{ pathLength: len }} />
         </svg>
         <Stagger className="relative grid gap-6 md:grid-cols-3">

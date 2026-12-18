@@ -12,7 +12,7 @@ export function Footer() {
         <div>
           <Logo light />
           <p className="mt-4 max-w-sm text-bg/75">{footer.blurb}</p>
-          <a href={`mailto:${site.contactEmail}`} className="mt-5 inline-flex items-center gap-2 font-semibold underline decoration-amber decoration-2 underline-offset-4">
+          <a href={`mailto:${site.contactEmail}`} className="mt-5 inline-flex min-h-11 items-center gap-2 font-semibold underline decoration-amber decoration-2 underline-offset-4">
             <Icon name="mail" className="size-5" />{site.contactEmail}
           </a>
           {socials.length > 0 && (
@@ -27,8 +27,8 @@ export function Footer() {
           {footer.columns.map((c) => (
             <div key={c.title}>
               <h2 className="font-display text-lg font-bold text-amber">{c.title}</h2>
-              <ul className="mt-3 grid gap-2">
-                {c.links.map((l) => <li key={l.href}><Link href={l.href} className="text-bg/80 hover:text-bg hover:underline">{l.label}</Link></li>)}
+              <ul className="mt-2 grid">
+                {c.links.map((l) => <li key={l.href}><Link href={l.href} className="inline-flex min-h-11 min-w-11 items-center text-bg/80 hover:text-bg hover:underline">{l.label}</Link></li>)}
               </ul>
             </div>
           ))}

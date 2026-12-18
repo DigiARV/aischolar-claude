@@ -47,7 +47,7 @@ export function Quiz() {
         <div ref={card} className="box bg-tint-amber p-5 sm:p-7">
           <div className="flex items-center justify-between text-sm font-bold">
             <span>{done ? "Your result" : `Question ${step + 1} of ${quiz.length}`}</span>
-            {step > 0 && <button type="button" onClick={restart} className="underline underline-offset-4">Start over</button>}
+            {step > 0 && <button type="button" onClick={restart} className="inline-flex min-h-11 items-center underline underline-offset-4">Start over</button>}
           </div>
           <div className="mt-3 h-3.5 overflow-hidden rounded-full border-2 border-ink bg-surface" role="progressbar" aria-label="Quiz progress" aria-valuemin={0} aria-valuemax={quiz.length} aria-valuenow={Math.min(step, quiz.length)}>
             <m.div className="h-full origin-left bg-coral" initial={false} animate={{ scaleX: progress || 0.02 }} transition={{ type: "spring", stiffness: 140, damping: 20 }} />

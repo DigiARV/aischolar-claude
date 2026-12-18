@@ -40,7 +40,7 @@ export function Pricing({ heading = true }: { heading?: boolean }) {
           </ul>
           <CheckoutButton program="master-class" name={p.name} label="Join the Master Class" size="lg" className="mt-7 w-full" />
           <p className="mt-4 flex items-center gap-2 rounded-xl border-2 border-dashed border-ink bg-tint-mint p-3 font-semibold">
-            <Icon name="refund" className="size-5 shrink-0" />7-day refund. <a href="/refund" className="underline">Read the refund policy</a>
+            <Icon name="refund" className="size-5 shrink-0" />7-day refund. <a href="/refund" className="tap underline">Read the refund policy</a>
           </p>
         </div>
         <div>

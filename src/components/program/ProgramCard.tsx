@@ -17,7 +17,7 @@ export function ProgramCard({ p }: { p: Program }) {
         </div>
         <div className="flex flex-1 flex-col gap-2 p-5">
           <h3 className="font-display text-2xl font-extrabold leading-tight tracking-tight">
-            <Link href={`/${p.slug}`} className="hover:underline">{p.name}</Link>
+            <Link href={`/${p.slug}`} className="tap hover:underline">{p.name}</Link>
           </h3>
           <p className="font-medium text-muted">{p.hook}</p>
           <p className="text-sm text-muted">{p.duration}</p>
@@ -28,7 +28,7 @@ export function ProgramCard({ p }: { p: Program }) {
             </p>
             <CheckoutButton program={p.id} name={p.name} label="Enroll" waitlistLabel="Join waitlist" size="sm" />
           </div>
-          <Link href={`/${p.slug}`} className="text-sm font-semibold underline underline-offset-4">See what you&apos;ll learn</Link>
+          <Link href={`/${p.slug}`} className="inline-flex min-h-11 items-center text-sm font-semibold underline underline-offset-4">See what you&apos;ll learn</Link>
         </div>
       </article>
     </TiltCard>
