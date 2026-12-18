@@ -1,3 +1,5 @@
+import { Builds } from "@/components/sections/Builds";
+import { Testimonials } from "@/components/sections/Testimonials";
 import { getProgram, type ProgramId } from "@content/programs";
 import { faqs } from "@content/faq";
 import { courseJsonLd, jsonLd } from "@/lib/seo";
@@ -90,6 +92,8 @@ export function ProgramPage({ id }: { id: ProgramId }) {
 
       {isMaster ? (
         <>
+          <Builds />
+          <Testimonials program="master-class" />
           <StayCurrent />
           <LiveSessions />
           <Pricing />

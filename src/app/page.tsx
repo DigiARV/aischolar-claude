@@ -7,6 +7,8 @@ import { Quiz } from "@/components/sections/Quiz";
 import { HowItWorks } from "@/components/sections/HowItWorks";
 import { Audiences } from "@/components/sections/Audiences";
 import { Modules } from "@/components/sections/Modules";
+import { Builds } from "@/components/sections/Builds";
+import { Testimonials } from "@/components/sections/Testimonials";
 import { StayCurrent } from "@/components/sections/StayCurrent";
 import { LiveSessions } from "@/components/sections/LiveSessions";
 import { Pricing } from "@/components/sections/Pricing";
@@ -30,12 +32,14 @@ export default function Home() {
       <HowItWorks />
       <Audiences />
       <Modules />
+      <Builds />
       <StayCurrent />
       <LiveSessions />
       <Pricing />
       <MiniPrograms />
       <BootcampBanner />
       <Comparison />
+      <Testimonials />
       <Community />
       <FoundersTeaser />
       <FaqSection />

@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import { useReducedMotion } from "framer-motion";
 import { heroMock } from "@content/home";
 import { tools } from "@content/tools";
 import { ToolLogo } from "./ToolLogo";
@@ -14,11 +15,11 @@ const PHASES = { thinking: 900, typeStart: 1900, sent: 1900 + 3400, restart: 120
 export function HeroMock() {
   const full = heroMock.reply;
   const [t, setT] = useState(0); // ms into the loop
-  const [still, setStill] = useState(false);
+  const still = !!useReducedMotion();
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { setStill(true); return; }
+    if (still) return;
     let id = 0;
     let start = performance.now();
     const run = () => { if (!id) { start = performance.now(); id = window.setInterval(() => setT((performance.now() - start) % PHASES.restart), 50); } };
@@ -27,7 +28,7 @@ export function HeroMock() {
     const io = new IntersectionObserver(([e]) => (e.isIntersecting ? run() : stop()));
     if (ref.current) io.observe(ref.current);
     return () => { stop(); io.disconnect(); };
-  }, []);
+  }, [still]);
 
   const now = still ? PHASES.restart - 1 : t;
   const typed = now < PHASES.typeStart ? 0 : Math.min(full.length, Math.round(((now - PHASES.typeStart) / (PHASES.sent - PHASES.typeStart)) * full.length));
