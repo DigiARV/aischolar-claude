@@ -1,33 +1,45 @@
-import { Hero } from "@/components/home/Hero";
-import { Roadmap } from "@/components/home/Roadmap";
-import { Pillars } from "@/components/home/Pillars";
-import { HomeCourses } from "@/components/home/HomeCourses";
-import { PathSection } from "@/components/home/PathSection";
-import { Principles } from "@/components/home/Principles";
-import { Journey } from "@/components/home/Journey";
-import { AIPrompt } from "@/components/home/AIPrompt";
-import { FounderSection } from "@/components/home/FounderSection";
-import { FreeResources } from "@/components/home/FreeResources";
-import { Community } from "@/components/home/Community";
-import { FaqSection } from "@/components/home/FaqSection";
-import { FinalCta } from "@/components/home/FinalCta";
+import { site } from "@content/site";
+import { pageMetadata } from "@/lib/seo";
+import { Hero } from "@/components/sections/Hero";
+import { ToolShelf } from "@/components/graphics/ToolShelf";
+import { IntroVideo } from "@/components/sections/IntroVideo";
+import { Quiz } from "@/components/sections/Quiz";
+import { HowItWorks } from "@/components/sections/HowItWorks";
+import { Audiences } from "@/components/sections/Audiences";
+import { Modules } from "@/components/sections/Modules";
+import { StayCurrent } from "@/components/sections/StayCurrent";
+import { LiveSessions } from "@/components/sections/LiveSessions";
+import { Pricing } from "@/components/sections/Pricing";
+import { MiniPrograms } from "@/components/sections/MiniPrograms";
+import { BootcampBanner } from "@/components/sections/BootcampBanner";
+import { Comparison } from "@/components/sections/Comparison";
+import { Community } from "@/components/sections/Community";
+import { FoundersTeaser } from "@/components/sections/FoundersTeaser";
+import { FaqSection } from "@/components/sections/FaqSection";
+import { ClosingBanner } from "@/components/sections/ClosingBanner";
+
+export const metadata = pageMetadata({ title: `${site.name}: AI you can actually use`, description: site.description, path: "/" });
 
 export default function Home() {
   return (
     <>
       <Hero />
-      <Pillars />
-      <HomeCourses />
-      <PathSection />
-      <Principles />
-      <Journey />
-      <AIPrompt />
-      <FounderSection />
-      <Roadmap />
-      <FreeResources />
+      <ToolShelf />
+      <IntroVideo />
+      <Quiz />
+      <HowItWorks />
+      <Audiences />
+      <Modules />
+      <StayCurrent />
+      <LiveSessions />
+      <Pricing />
+      <MiniPrograms />
+      <BootcampBanner />
+      <Comparison />
       <Community />
+      <FoundersTeaser />
       <FaqSection />
-      <FinalCta />
+      <ClosingBanner />
     </>
   );
 }

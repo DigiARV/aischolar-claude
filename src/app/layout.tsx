@@ -1,45 +1,39 @@
 import type { Metadata, Viewport } from "next";
+import localFont from "next/font/local";
 import { GeistSans } from "geist/font/sans";
-import { GeistMono } from "geist/font/mono";
-import "@fontsource/instrument-serif/400.css";
-import "@fontsource/instrument-serif/400-italic.css";
-import "./globals.css";
-import { Header } from "@/components/layout/Header";
+import { site } from "@content/site";
+import { jsonLd, orgJsonLd } from "@/lib/seo";
+import { MotionProvider } from "@/components/motion/MotionProvider";
+import { SmoothScroll } from "@/components/motion/SmoothScroll";
+import { Nav } from "@/components/layout/Nav";
 import { Footer } from "@/components/layout/Footer";
-import { site } from "@/data/site";
+import { Analytics } from "@/components/layout/Analytics";
+import "./globals.css";
+
+const bricolage = localFont({ src: "./fonts/bricolage.woff2", variable: "--font-bricolage", weight: "200 800", display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: { default: `${site.name} | Practical AI, Marketing & Business Education`, template: `%s | ${site.name}` },
+  title: { default: `${site.name}: AI you can actually use`, template: `%s | ${site.name}` },
   description: site.description,
   applicationName: site.name,
-  openGraph: { siteName: site.name, locale: site.locale, type: "website", title: site.name, description: site.description, url: "/" },
-  twitter: { card: "summary_large_image", title: site.name, description: site.description },
-  alternates: { canonical: "/" },
+  openGraph: { siteName: site.name, locale: site.locale, type: "website" },
+  twitter: { card: "summary_large_image" },
 };
-
-export const viewport: Viewport = { themeColor: "#070b1a", width: "device-width", initialScale: 1 };
-
-const orgJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  name: site.name,
-  url: site.url,
-  description: site.description,
-  ...(site.socials.length ? { sameAs: site.socials.map((s) => s.url) } : {}),
-};
+export const viewport: Viewport = { themeColor: "#fbf8f3", width: "device-width", initialScale: 1 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-IN" className={`${GeistSans.variable} ${GeistMono.variable}`} suppressHydrationWarning>
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }} />
-      </head>
-      <body className="min-h-screen antialiased">
-        <Header />
-        <main id="main">{children}</main>
-        <Footer />
+    <html lang="en-IN" className={`${GeistSans.variable} ${bricolage.variable}`}>
+      <body className="antialiased">
+        <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(orgJsonLd())} />
+        <MotionProvider>
+          <Nav />
+          <main id="main">{children}</main>
+          <Footer />
+        </MotionProvider>
+        <SmoothScroll />
+        <Analytics />
       </body>
     </html>
   );

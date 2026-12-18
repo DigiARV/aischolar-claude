@@ -1,118 +1,95 @@
 "use client";
+import { useRouter } from "next/navigation";
+import { useId, useState, type FormEvent } from "react";
+import { bootcamp } from "@content/bootcamp";
+import { site } from "@content/site";
+import { track } from "@/lib/analytics";
+import { buttonClass } from "@/components/ui/Button";
+import { Icon } from "@/components/ui/Icons";
 
-import { useId, useState } from "react";
-import { Button } from "@/components/ui/Button";
-import { isValidEmail, submitLead } from "@/lib/leads";
+type Kind = "bootcamp" | "waitlist" | "contact";
+const copy: Record<Kind, { cta: string; consent: string; done: string }> = {
+  bootcamp: { cta: "Register free", consent: "I agree to receive the session link and reminders by email and WhatsApp.", done: "" },
+  waitlist: { cta: "Join the waitlist", consent: "I agree to be emailed when enrolment opens.", done: "You're on the waitlist. We'll email you as soon as enrolment opens." },
+  contact: { cta: "Send message", consent: "I agree to be contacted about my message.", done: "Thanks! We've got your message and will reply by email." },
+};
 
-interface Props {
-  source: string;
-  /** "dark" renders for dark backgrounds. */
-  tone?: "light" | "dark";
-  withMessage?: boolean;
-  withName?: boolean;
-  cta?: string;
-  consentText?: string;
-  successTitle?: string;
-}
+const field = "mt-1.5 block w-full rounded-xl border-2 border-ink bg-surface px-4 py-3 text-base outline-none transition-shadow focus:shadow-brut-sm aria-[invalid=true]:border-coral";
 
-type State =
-  | { s: "idle" }
-  | { s: "submitting" }
-  | { s: "success"; mode: "live" | "demo" }
-  | { s: "error"; msg: string };
-
-export function LeadForm({
-  source,
-  tone = "light",
-  withMessage = false,
-  withName = true,
-  cta = "Notify me",
-  consentText = "I agree to receive emails from Step Up With AI about courses and learning resources. I can unsubscribe at any time.",
-  successTitle = "You're on the list",
-}: Props) {
+export function LeadForm({ kind, program, source }: { kind: Kind; program?: string; source?: string }) {
   const id = useId();
-  const [state, setState] = useState<State>({ s: "idle" });
+  const router = useRouter();
   const [errors, setErrors] = useState<Record<string, string>>({});
-  const dark = tone === "dark";
+  const [status, setStatus] = useState<"idle" | "sending" | "done" | "not_configured" | "error">("idle");
 
-  const input = `w-full rounded-xl border-2 px-4 py-3 text-base outline-none transition focus:ring-2 focus:ring-violet/50 min-h-12 ${
-    dark ? "border-white/15 bg-white/5 text-white placeholder:text-white/40" : "border-ink bg-white text-heading placeholder:text-body/50"
-  }`;
-  const label = `mb-1.5 block text-sm font-bold ${dark ? "text-white/80" : "text-heading"}`;
-  const err = `mt-1.5 text-sm ${dark ? "text-[#ff9aa8]" : "text-[#c0263f]"}`;
-
-  async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
+  async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    const fd = new FormData(e.currentTarget);
-    if (fd.get("website")) return; // honeypot
-    const name = String(fd.get("name") ?? "").trim();
-    const email = String(fd.get("email") ?? "").trim();
-    const message = String(fd.get("message") ?? "").trim();
-    const consent = fd.get("consent") === "on";
-
-    const next: Record<string, string> = {};
-    if (withName && !name) next.name = "Please enter your name.";
-    if (!isValidEmail(email)) next.email = "Please enter a valid email address.";
-    if (withMessage && message.length < 10) next.message = "Please write at least a short message.";
-    if (!consent) next.consent = "Please confirm consent to continue.";
-    setErrors(next);
-    if (Object.keys(next).length) return;
-
-    setState({ s: "submitting" });
-    const res = await submitLead({ name, email, message, source, consent });
-    setState(res.ok ? { s: "success", mode: res.mode } : { s: "error", msg: res.error });
+    const data = Object.fromEntries(new FormData(e.currentTarget));
+    const body = { ...data, kind, program, source: source || (typeof location !== "undefined" ? location.pathname : ""), consent: data.consent === "on" };
+    setStatus("sending");
+    setErrors({});
+    try {
+      const res = await fetch("/api/lead", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+      const json = await res.json().catch(() => ({}));
+      if (res.ok) {
+        track(kind === "bootcamp" ? "bootcamp_signup" : kind === "waitlist" ? "waitlist_signup" : "contact_submit", { program: program || "", role: String(data.role || "") });
+        if (kind === "bootcamp") { router.push("/bootcamp/thank-you"); return; }
+        setStatus("done");
+        return;
+      }
+      if (res.status === 422 && json.fields) { setErrors(json.fields); setStatus("idle"); return; }
+      setStatus(json.error === "not_configured" ? "not_configured" : "error");
+    } catch {
+      setStatus("error");
+    }
   }
 
-  if (state.s === "success") {
+  if (status === "done")
     return (
-      <div role="status" className={`rounded-2xl border p-6 ${dark ? "border-cyan/30 bg-cyan/10 text-white" : "border-ink bg-sky text-heading"}`}>
-        <p className="text-lg font-semibold">{state.mode === "demo" ? "Form check passed (demo mode)" : successTitle}</p>
-        <p className={`mt-1 text-sm ${dark ? "text-white/70" : "text-body"}`}>
-          {state.mode === "demo"
-            ? "This site isn't connected to an email service yet, so your details were not stored or sent. Nothing was submitted."
-            : "Thanks. We'll be in touch."}
-        </p>
+      <div role="status" className="box flex items-start gap-3 bg-tint-mint p-5">
+        <span className="grid size-10 shrink-0 place-items-center rounded-full border-2 border-ink bg-mint"><Icon name="check" className="size-5" /></span>
+        <p className="font-semibold">{copy[kind].done}</p>
       </div>
     );
-  }
+
+  const err = (k: string) => errors[k] && <p id={`${id}-${k}-e`} className="mt-1 text-sm font-semibold text-[#b42318]">{errors[k]}</p>;
+  const a = (k: string) => ({ "aria-invalid": !!errors[k], "aria-describedby": errors[k] ? `${id}-${k}-e` : undefined });
 
   return (
-    <form onSubmit={onSubmit} noValidate className="space-y-4" aria-describedby={state.s === "error" ? `${id}-err` : undefined}>
-      <div className="hidden" aria-hidden>
-        <label>Website<input name="website" tabIndex={-1} autoComplete="off" /></label>
+    <form onSubmit={submit} noValidate className="grid gap-4">
+      <div className="grid gap-4 sm:grid-cols-2">
+        <label className="font-semibold">Name<input name="name" autoComplete="name" required className={field} {...a("name")} />{err("name")}</label>
+        <label className="font-semibold">Email<input name="email" type="email" autoComplete="email" required className={field} {...a("email")} />{err("email")}</label>
       </div>
-      <div className={withName ? "grid gap-4 sm:grid-cols-2" : ""}>
-        {withName && (
-          <div>
-            <label htmlFor={`${id}-name`} className={label}>Name</label>
-            <input id={`${id}-name`} name="name" autoComplete="name" className={input} aria-invalid={!!errors.name} aria-describedby={errors.name ? `${id}-name-e` : undefined} />
-            {errors.name && <p id={`${id}-name-e`} className={err}>{errors.name}</p>}
-          </div>
-        )}
-        <div>
-          <label htmlFor={`${id}-email`} className={label}>Email</label>
-          <input id={`${id}-email`} name="email" type="email" inputMode="email" autoComplete="email" className={input} aria-invalid={!!errors.email} aria-describedby={errors.email ? `${id}-email-e` : undefined} />
-          {errors.email && <p id={`${id}-email-e`} className={err}>{errors.email}</p>}
-        </div>
-      </div>
-      {withMessage && (
-        <div>
-          <label htmlFor={`${id}-msg`} className={label}>Message</label>
-          <textarea id={`${id}-msg`} name="message" rows={4} className={input} aria-invalid={!!errors.message} aria-describedby={errors.message ? `${id}-msg-e` : undefined} />
-          {errors.message && <p id={`${id}-msg-e`} className={err}>{errors.message}</p>}
+      {kind === "bootcamp" && (
+        <div className="grid gap-4 sm:grid-cols-2">
+          <label className="font-semibold">WhatsApp number<input name="whatsapp" type="tel" inputMode="tel" autoComplete="tel" placeholder="+91 98765 43210" required className={field} {...a("whatsapp")} />{err("whatsapp")}</label>
+          <label className="font-semibold">I am a…
+            <select name="role" required defaultValue="" className={field} {...a("role")}>
+              <option value="" disabled>Choose one</option>
+              {bootcamp.roles.map((r) => <option key={r}>{r}</option>)}
+            </select>{err("role")}
+          </label>
         </div>
       )}
-      <div>
-        <label className={`flex items-start gap-3 text-sm leading-snug ${dark ? "text-white/70" : "text-body"}`}>
-          <input type="checkbox" name="consent" className="mt-0.5 size-5 shrink-0 accent-violet" aria-invalid={!!errors.consent} />
-          <span>{consentText}</span>
-        </label>
-        {errors.consent && <p className={err}>{errors.consent}</p>}
+      {kind === "contact" && <label className="font-semibold">Message<textarea name="message" rows={5} required className={field} {...a("message")} />{err("message")}</label>}
+      <div aria-hidden className="absolute -left-[9999px]"><label>Company<input name="company" tabIndex={-1} autoComplete="off" /></label></div>
+      <label className="flex items-start gap-3 text-sm">
+        <input name="consent" type="checkbox" className="mt-0.5 size-5 shrink-0 accent-[var(--coral)]" {...a("consent")} />
+        <span>{copy[kind].consent} See our <a href="/privacy" className="font-semibold underline">privacy policy</a>.</span>
+      </label>
+      {err("consent")}
+      <button type="submit" disabled={status === "sending"} className={buttonClass("primary", "lg", "w-full sm:w-auto")}>
+        {status === "sending" ? "Sending…" : copy[kind].cta}
+      </button>
+      <div aria-live="polite">
+        {status === "not_configured" && (
+          <p className="rounded-xl border-2 border-dashed border-ink bg-tint-amber p-3 text-sm font-semibold">
+            Sign-ups aren&apos;t connected yet, so nothing was saved. Please email us at <a className="underline" href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a> ({site.contactEmail}).
+          </p>
+        )}
+        {status === "error" && <p className="text-sm font-semibold text-[#b42318]">Something went wrong. Please try again, or email {site.contactEmail}.</p>}
       </div>
-      {state.s === "error" && <p id={`${id}-err`} role="alert" className={err}>{state.msg}</p>}
-      <Button type="submit" disabled={state.s === "submitting"} className="w-full sm:w-auto">
-        {state.s === "submitting" ? "Sending…" : cta}
-      </Button>
     </form>
   );
 }

@@ -1,41 +1,31 @@
 import type { ReactNode } from "react";
-import { Reveal } from "./Reveal";
 
-export function Container({ children, className = "" }: { children: ReactNode; className?: string }) {
-  return <div className={`mx-auto w-full max-w-7xl px-5 sm:px-8 ${className}`}>{children}</div>;
-}
+export const Container = ({ children, className = "" }: { children: ReactNode; className?: string }) => (
+  <div className={`mx-auto w-full max-w-[1200px] px-4 sm:px-6 lg:px-8 ${className}`}>{children}</div>
+);
 
-/** Small caps label with a leading rule. */
-export function Pill({ children, dark = false }: { children: ReactNode; dark?: boolean }) {
+export function Section({ id, children, className = "", tone }: { id?: string; children: ReactNode; className?: string; tone?: "amber" | "coral" | "mint" | "ink" }) {
+  const bg = tone === "amber" ? "bg-tint-amber border-y-2 border-ink" : tone === "coral" ? "bg-tint-coral border-y-2 border-ink" : tone === "mint" ? "bg-tint-mint border-y-2 border-ink" : tone === "ink" ? "bg-ink text-bg" : "";
   return (
-    <span className={`inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.2em] ${dark ? "text-violet-soft" : "text-violet"}`}>
-      <span className="h-px w-8 bg-current" aria-hidden />
-      {children}
-    </span>
-  );
-}
-
-export function SectionHeading({
-  eyebrow, title, lead, align = "left", dark = false,
-}: { eyebrow?: string; title: ReactNode; lead?: string; align?: "left" | "center"; dark?: boolean }) {
-  return (
-    <Reveal className={`max-w-2xl ${align === "center" ? "mx-auto text-center" : ""}`}>
-      {eyebrow && <div className="mb-4"><Pill dark={dark}>{eyebrow}</Pill></div>}
-      <h2 className={`h-display text-4xl sm:text-5xl lg:text-[3.4rem] ${dark ? "on-dark" : ""}`}>{title}</h2>
-      {lead && <p className={`mt-5 text-base leading-relaxed sm:text-lg ${dark ? "text-white/75" : "text-body"}`}>{lead}</p>}
-    </Reveal>
-  );
-}
-
-export function PageHero({ eyebrow, title, lead }: { eyebrow: string; title: ReactNode; lead?: string }) {
-  return (
-    <section className="relative overflow-hidden border-b border-line bg-gradient-to-b from-lav/70 to-paper pt-28 pb-14 sm:pt-36 sm:pb-20">
-      <div className="animate-aurora absolute -right-24 -top-24 size-96 rounded-full bg-coral/15 blur-[90px]" aria-hidden />
-      <Container className="relative">
-        <Pill>{eyebrow}</Pill>
-        <h1 className="h-display mt-5 max-w-3xl text-5xl sm:text-6xl lg:text-7xl">{title}</h1>
-        {lead && <p className="mt-6 max-w-2xl text-base leading-relaxed text-body sm:text-lg">{lead}</p>}
-      </Container>
+    <section id={id} className={`relative py-16 sm:py-24 ${bg} ${className}`}>
+      <Container>{children}</Container>
     </section>
   );
 }
+
+export const Eyebrow = ({ children, className = "" }: { children: ReactNode; className?: string }) => (
+  <span className={`inline-flex items-center rounded-full border-2 border-ink bg-surface px-3 py-1 text-sm font-bold text-ink ${className}`}>{children}</span>
+);
+
+export function Heading({ eyebrow, title, lead, as: Tag = "h2", center, className = "" }: { eyebrow?: ReactNode; title: ReactNode; lead?: ReactNode; as?: "h1" | "h2"; center?: boolean; className?: string }) {
+  return (
+    <div className={`max-w-3xl ${center ? "mx-auto text-center" : ""} ${className}`}>
+      {eyebrow && <Eyebrow className="mb-4">{eyebrow}</Eyebrow>}
+      <Tag className={`h-display ${Tag === "h1" ? "text-[2.75rem] sm:text-6xl lg:text-7xl" : "text-[2.15rem] sm:text-5xl lg:text-[3.4rem]"}`}>{title}</Tag>
+      {lead && <p className="mt-4 text-lg leading-relaxed text-muted">{lead}</p>}
+    </div>
+  );
+}
+
+export const toneBg = { amber: "bg-tint-amber", coral: "bg-tint-coral", mint: "bg-tint-mint" } as const;
+export const toneSolid = { amber: "bg-amber", coral: "bg-coral", mint: "bg-mint" } as const;

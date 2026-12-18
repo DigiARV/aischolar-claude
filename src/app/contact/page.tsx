@@ -1,30 +1,23 @@
+import { site } from "@content/site";
+import { pageMetadata } from "@/lib/seo";
+import { Icon } from "@/components/ui/Icons";
+import { Container, Heading } from "@/components/ui/Section";
 import { LeadForm } from "@/components/forms/LeadForm";
-import { Container, PageHero } from "@/components/ui/Section";
-import { site } from "@/data/site";
-import { pageMetadata } from "@/lib/metadata";
 
-export const metadata = pageMetadata({
-  title: "Contact",
-  description: "Get in touch with Step Up With AI with questions about courses, learning paths or collaboration.",
-  path: "/contact",
-});
+export const metadata = pageMetadata({ title: "Contact", description: "Questions about stepUpwithAI programs, the free bootcamp or working together? Get in touch.", path: "/contact" });
 
-export default function ContactPage() {
+export default function Contact() {
   return (
-    <>
-      <PageHero eyebrow="Contact" title="Talk to us" lead="Questions about courses, a topic you'd like us to cover, or a collaboration? Send a message." />
-      <section className="py-14 sm:py-20">
-        <Container className="grid gap-10 lg:grid-cols-[1.3fr_1fr]">
-          <div className="chunk rounded-card bg-white p-6 sm:p-8">
-            <LeadForm source="contact" withMessage cta="Send message" consentText="I agree to Step Up With AI contacting me about this message." successTitle="Message received" />
-          </div>
-          <div className="space-y-4 text-sm">
-            <h2 className="text-lg font-semibold text-heading">Other ways to reach us</h2>
-            {site.contactEmail ? <p>Email: <a className="font-medium text-violet-deep hover:underline" href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a></p> : <p>Direct contact details will be published here once confirmed.</p>}
-            {site.socials.map((s) => (<p key={s.label}><a className="font-medium text-violet-deep hover:underline" href={s.url} target="_blank" rel="noopener noreferrer">{s.label}</a></p>))}
-          </div>
-        </Container>
-      </section>
-    </>
+    <section className="pb-24 pt-32 sm:pt-40">
+      <Container className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr]">
+        <div>
+          <Heading as="h1" eyebrow="Contact" title="Let's talk" lead="Questions about a program, the bootcamp, or training for your team? Send a message and we'll reply by email." />
+          <a href={`mailto:${site.contactEmail}`} className="box lift mt-8 inline-flex items-center gap-3 bg-tint-amber p-4 font-bold">
+            <Icon name="mail" />{site.contactEmail}
+          </a>
+        </div>
+        <div className="box bg-surface p-6 sm:p-8"><LeadForm kind="contact" /></div>
+      </Container>
+    </section>
   );
 }
