@@ -1,6 +1,6 @@
 /**
  * Live sessions. `date` is ISO (YYYY-MM-DD) or null for "TBA".
- * `placeholder: true` marks unconfirmed speakers; it shows a small "to be confirmed" note.
+ * `placeholder: true` marks an unconfirmed session: it is NOT shown on the site until you fill it in and remove the flag.
  */
 export interface LiveSession {
   id: string;

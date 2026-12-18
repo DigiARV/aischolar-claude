@@ -6,18 +6,19 @@ import { Heading, Section } from "@/components/ui/Section";
 import { Stagger, StaggerItem } from "@/components/motion/Reveal";
 
 export function LiveSessions() {
+  const visible = sessions.filter((s) => !s.placeholder); // unconfirmed sessions stay hidden
   return (
     <Section id="live-sessions">
       <Heading eyebrow={liveIntro.eyebrow} title={liveIntro.title} lead={liveIntro.lead} />
-      <Stagger className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-        {sessions.map((s, i) => (
+      <Stagger className={`mt-10 grid gap-5 md:grid-cols-2 ${visible.length > 1 ? "lg:grid-cols-3" : ""}`}>
+        {visible.map((s, i) => (
           <StaggerItem key={s.id}>
             <article className="box lift flex h-full flex-col p-6">
               <div className="flex items-center justify-between gap-3">
                 <span className="text-sm font-bold text-muted">{s.label}</span>
                 {i === 0 && (
                   <span className="inline-flex items-center gap-2 rounded-full border-2 border-ink bg-tint-coral px-2.5 py-0.5 text-xs font-extrabold">
-                    <span className="pulse-dot size-2 rounded-full bg-coral" aria-hidden />UP NEXT · LIVE
+                    {s.date && <span className="pulse-dot size-2 rounded-full bg-coral" aria-hidden />}{s.date ? "UP NEXT · LIVE" : "LIVE · MONTHLY"}
                   </span>
                 )}
               </div>
@@ -33,7 +34,6 @@ export function LiveSessions() {
                   {s.outcomes.map((o) => <li key={o} className="flex gap-2"><Icon name="check" className="mt-0.5 size-4 shrink-0 text-ink" />{o}</li>)}
                 </ul>
               </div>
-              {s.placeholder && <p className="mt-auto pt-4 text-xs font-semibold text-muted">Speaker to be confirmed</p>}
             </article>
           </StaggerItem>
         ))}

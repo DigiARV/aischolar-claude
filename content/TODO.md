@@ -8,7 +8,7 @@ Everything here is a placeholder or an assumption. Nothing on the site invents t
 - [ ] **WhatsApp links**: `content/site.ts` → `whatsapp.communityChannel` and `whatsapp.bootcampGroup`.
 - [ ] **Legal pages**: `content/legal.ts`: privacy, terms, refund are drafts with `[TODO …]` lines. Get them reviewed.
 - [ ] **Original price**: `content/programs.ts` → `showOriginalPrice`. Keep ₹24,999 struck through only if the Master Class was genuinely sold at that price; otherwise set to `false`.
-- [ ] **Checkout links**: `NEXT_PUBLIC_CHECKOUT_*` env vars (Razorpay etc.). Blank = waitlist form.
+- [ ] **Checkout links**: `NEXT_PUBLIC_CHECKOUT_*` env vars (Razorpay etc.). Blank = the buy button reads "Join the waitlist" and opens a waitlist form; once set it reads "Enroll now" / "Join the Master Class".
 
 ## Founder
 - [ ] Confirm "Genpact" (you wrote "Zenpact") in `content/founders.ts` → `companies`.
@@ -20,11 +20,11 @@ Everything here is a placeholder or an assumption. Nothing on the site invents t
 - [ ] **Mini programs** (`content/programs.ts`): inclusions (live weekly sessions, recordings, templates, WhatsApp community), durations and prices ₹3,999 / ₹5,999 / ₹7,999 are assumptions.
 - [ ] **Master Class curriculum**: marked "Proposed"; confirm the 6 months.
 - [ ] **Certificate**: what it is, who issues it.
-- [ ] **FAQ** (`content/faq.ts`): `[CONFIRM: recording access for mini programs]`, `[CONFIRM: Hindi or Hinglish support]`.
-- [ ] **Live sessions** (`content/sessions.ts`): dates for all sessions; session 2 guest name, role and topics (`[ADD …]`).
+- [ ] **FAQ** (`content/faq.ts`): confirm recording access for mini programs, and whether Hindi/Hinglish is supported (see the `TODO(confirm)` comments; nothing is shown to visitors until you add it).
+- [ ] **Live sessions** (`content/sessions.ts`): dates for all sessions; session 2 guest name, role and topics. Session 2 is hidden on the site until you fill it in and remove `placeholder: true`. The "UP NEXT" pulse badge appears only once session 1 has a date.
 - [ ] **Community chat mock**: sample messages are labelled as samples; replace with real ones (with permission) later if you like.
 
 ## Media and accounts
-- [ ] Intro video: `content/site.ts` → `introVideoUrl` (YouTube/Vimeo embed URL).
+- [ ] Intro video: `content/site.ts` → `introVideoUrl` (YouTube/Vimeo embed URL). The video section is hidden until this is set.
 - [ ] Socials: Instagram, YouTube, LinkedIn, X URLs in `content/site.ts` (blank ones are hidden).
 - [ ] Analytics: `NEXT_PUBLIC_GA4_ID`, `NEXT_PUBLIC_META_PIXEL_ID`.
