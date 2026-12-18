@@ -1,13 +1,34 @@
 /** Home page copy. Programs, prices, sessions and FAQs live in their own files. */
 export const hero = {
-  sticker: "Free 2-hour AI Bootcamp · register now",
+  sticker: "Free 2-hour AI Bootcamp · register now", // shown once bootcamp.startsAt is set
+  stickerNoDate: "Free 2-hour AI Bootcamp · get notified", // shown while the date is TBA
   titleBefore: "AI you can",
   titleHighlight: "actually",
   titleAfter: "use.",
   lead: "For work, business and daily life. No coding, no jargon, one step at a time.",
+  /** One-line offer under the lead. The price is read from content/programs.ts. */
+  offer: ["6-month live AI Master Class", "Weekend classes", "No coding"],
+  offerPriceSuffix: "intro price",
   primary: { label: "Join the Master Class", href: "/master-class" },
   secondary: { label: "Attend the Free Bootcamp", href: "/bootcamp" },
-  steps: ["Learn live", "Practise", "Stay current"],
+};
+
+/** Hero mock: an illustrative example of AI drafting an email reply. Names are fictional. */
+export const heroMock = {
+  alt: "Example: a client email asks for a revised quote, an AI assistant drafts a clear reply, and you send it.",
+  window: "Inbox · with your AI assistant",
+  from: "Priya (client)",
+  fromInitials: "P",
+  subject: "Revised quote?",
+  time: "10:42",
+  message: "Hi! Could you send the revised quote and next steps today? We'd like to start this month.",
+  draftLabel: "AI draft",
+  thinking: "Reading the thread…",
+  reply: "Hi Priya, happy to. The revised quote is attached, with the timeline on page 2. Next step: a 15-minute call on Thursday to confirm the start date. Does 4 pm suit you?",
+  edit: "Edit",
+  send: "Send",
+  sentLabel: "Sent ✓",
+  sticker: "Drafted in seconds ✓",
 };
 
 export const shelf = { eyebrow: "Tools you'll use", lead: "With AI you can" };
