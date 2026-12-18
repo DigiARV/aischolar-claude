@@ -29,6 +29,6 @@ export const faqs = [
   },
   {
     q: "How can I contact Step Up With AI?",
-    a: "Use the contact page to send us a message. Our contact details are listed there once confirmed.",
+    a: "Email us at enquiry@stepupwithai.com, or use the contact page to send a message.",
   },
 ];

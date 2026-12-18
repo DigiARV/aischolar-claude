@@ -10,7 +10,7 @@ export const site = {
   url: (process.env.NEXT_PUBLIC_SITE_URL || "https://www.stepupwithai.com").replace(/\/$/, ""),
   locale: "en_IN",
   currency: "INR" as const,
-  contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "",
+  contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "enquiry@stepupwithai.com",
   whatsappCommunityUrl: process.env.NEXT_PUBLIC_WHATSAPP_COMMUNITY_URL || "",
   leadsEndpoint: process.env.NEXT_PUBLIC_LEADS_ENDPOINT || "",
   socials: [
