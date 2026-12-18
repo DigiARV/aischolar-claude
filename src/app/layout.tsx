@@ -5,6 +5,8 @@ import { site } from "@content/site";
 import { jsonLd, orgJsonLd } from "@/lib/seo";
 import { MotionProvider } from "@/components/motion/MotionProvider";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
+import { MobileCtaBar } from "@/components/layout/MobileCtaBar";
+import { WhatsAppFloat } from "@/components/layout/WhatsAppButton";
 import { Nav } from "@/components/layout/Nav";
 import { Footer } from "@/components/layout/Footer";
 import { Analytics } from "@/components/layout/Analytics";
@@ -31,6 +33,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <Nav />
           <main id="main">{children}</main>
           <Footer />
+          <MobileCtaBar />
+          <WhatsAppFloat />
         </MotionProvider>
         <SmoothScroll />
         <Analytics />

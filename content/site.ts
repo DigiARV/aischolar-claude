@@ -14,6 +14,9 @@ export const site = {
   whatsapp: {
     communityChannel: "", // TODO: free WhatsApp channel link
     bootcampGroup: "", // TODO: bootcamp WhatsApp group link
+    /** Number for the "Ask a question" button, with country code, e.g. "+91 98765 43210". Empty = button hidden. */
+    chatNumber: "", // TODO
+    chatMessage: "Hi! I have a question about stepUpwithAI.",
   },
   /** Intro video. Leave empty to hide the video section. YouTube or Vimeo embed URL. */
   introVideoUrl: "",

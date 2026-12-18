@@ -15,15 +15,13 @@ export function HowItWorks() {
     <Section id="how-it-works">
       <Heading eyebrow={howItWorks.eyebrow} title={howItWorks.title} center />
       <div ref={ref} className="relative mt-14">
-        {/* Connecting line that draws on scroll (desktop: horizontal, mobile: vertical) */}
-        <svg aria-hidden className="absolute left-[16%] right-[16%] top-11 hidden h-4 w-[68%] md:block" viewBox="0 0 100 4" preserveAspectRatio="none">
-          <path d="M0 2H100" stroke="var(--ink)" strokeOpacity=".15" strokeWidth="2" strokeDasharray="2 2" vectorEffect="non-scaling-stroke" />
-          <m.path d="M0 2H100" stroke="var(--coral)" strokeWidth="3" vectorEffect="non-scaling-stroke" style={{ pathLength: len }} />
-        </svg>
-        <svg aria-hidden className="absolute bottom-10 left-[2.15rem] top-10 w-4 md:hidden" viewBox="0 0 4 100" preserveAspectRatio="none">
-          <path d="M2 0V100" stroke="var(--ink)" strokeOpacity=".15" strokeWidth="2" strokeDasharray="2 2" vectorEffect="non-scaling-stroke" />
-          <m.path d="M2 0V100" stroke="var(--coral)" strokeWidth="3" vectorEffect="non-scaling-stroke" style={{ pathLength: len }} />
-        </svg>
+        {/* Connecting line that fills on scroll (desktop: horizontal, mobile: vertical). Faint dashed track underneath. */}
+        <div aria-hidden className="absolute left-[16%] right-[16%] top-[2.1rem] hidden h-[3px] border-t-2 border-dashed border-ink/15 md:block">
+          <m.div className="absolute -top-[2px] left-0 h-[3px] w-full origin-left bg-coral" style={{ scaleX: len }} />
+        </div>
+        <div aria-hidden className="absolute bottom-10 left-[2.2rem] top-10 w-[3px] border-l-2 border-dashed border-ink/15 md:hidden">
+          <m.div className="absolute -left-[2px] top-0 h-full w-[3px] origin-top bg-coral" style={{ scaleY: len }} />
+        </div>
         <Stagger className="relative grid gap-6 md:grid-cols-3">
           {howItWorks.steps.map((s, i) => (
             <StaggerItem key={s.title} className="flex gap-4 md:flex-col md:items-center md:text-center">
