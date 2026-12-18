@@ -1,4 +1,4 @@
-import { bootcamp } from "@content/bootcamp";
+import { bootcamp, byDate } from "@content/bootcamp";
 import { formatDate } from "@/lib/format";
 import { Arrow, Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Section";
@@ -23,7 +23,7 @@ export function BootcampBanner() {
               <h2 id="bootcamp-banner" className="h-display mt-4 text-4xl sm:text-5xl">{bootcamp.banner.title}</h2>
               <p className="mt-3 text-lg">{bootcamp.startsAt ? formatDate(bootcamp.startsAt) : bootcamp.dateLabel} · {bootcamp.durationLabel}</p>
               {bootcamp.startsAt && <div className="mt-5"><Countdown to={bootcamp.startsAt} /></div>}
-              <Button href="/bootcamp" variant="dark" size="lg" className="mt-7" track="banner_bootcamp">{bootcamp.banner.cta} <Arrow /></Button>
+              <Button href="/bootcamp" variant="dark" size="lg" className="mt-7" track="banner_bootcamp">{byDate(bootcamp.banner.cta, bootcamp.banner.ctaNoDate)} <Arrow /></Button>
             </div>
           </div>
         </Reveal>

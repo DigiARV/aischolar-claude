@@ -1,4 +1,4 @@
-import { bootcamp } from "@content/bootcamp";
+import { bootcamp, byDate } from "@content/bootcamp";
 import { getProgram } from "@content/programs";
 import { courseJsonLd, jsonLd, pageMetadata } from "@/lib/seo";
 import { formatDate } from "@/lib/format";
@@ -29,8 +29,8 @@ export default function BootcampPage() {
             {bootcamp.startsAt && <div className="mt-6"><Countdown to={bootcamp.startsAt} /></div>}
           </div>
           <div className="box bg-surface p-6 sm:p-8">
-            <h2 className="h-display text-3xl">Save your free seat</h2>
-            <p className="mb-6 mt-2 text-muted">We&apos;ll send the session link by email and WhatsApp.</p>
+            <h2 className="h-display text-3xl">{byDate(bootcamp.form.title, bootcamp.form.titleNoDate)}</h2>
+            <p className="mb-6 mt-2 text-muted">{byDate(bootcamp.form.lead, bootcamp.form.leadNoDate)}</p>
             <LeadForm kind="bootcamp" program="bootcamp" />
           </div>
         </Container>

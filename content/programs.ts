@@ -53,8 +53,9 @@ export const programs: Program[] = [
     format: ["Saturday 2-hour live class", "Sunday 2-hour hands-on lab", "Monthly Model Update live session"],
     priceInr: 9999,
     originalPriceInr: 24999,
-    // TODO: set to false if the Master Class has never been sold at ₹24,999.
-    showOriginalPrice: true,
+    // Hidden until verified: only show a struck-through price that was genuinely charged (CCPA dark-pattern rules).
+    // Set to true once you can show the Master Class was sold at ₹24,999.
+    showOriginalPrice: false,
     monthlyOver: 6,
     inclusions: [
       "Saturday 2-hour live class, every week",
@@ -85,7 +86,7 @@ export const programs: Program[] = [
       { title: "Month 5 · Automation without code", points: ["Connect apps with n8n and Make", "Automate leads, replies and reports", "Test, fix and trust your workflows"] },
       { title: "Month 6 · Your AI assistant", points: ["Build a simple AI assistant for your work", "Put it all together in a final project", "A plan to keep improving after the course"] },
     ],
-    curriculumNote: "Proposed curriculum. Topics are refreshed as AI tools change.",
+    curriculumNote: "Topics are refreshed as AI tools change.",
     faqIds: ["coding", "missed-class", "recordings", "refund", "certificate", "updates"],
     tone: "amber",
     icon: "spark",
@@ -121,7 +122,7 @@ export const programs: Program[] = [
       { title: "Week 4 · Video", points: ["Faster short-form editing", "Repurpose one video into many posts"] },
       { title: "Week 5 · Your system", points: ["A repeatable weekly content workflow", "Q&A and reviews"] },
     ],
-    curriculumNote: "Proposed curriculum. Final schedule shared before the start date.",
+    curriculumNote: "The final week-by-week schedule is shared before the start date.",
     faqIds: ["coding", "recordings", "refund", "mini-vs-master"],
     tone: "coral",
     icon: "play",
@@ -156,7 +157,7 @@ export const programs: Program[] = [
       { title: "Week 4 · Operations", points: ["Customer replies and FAQs", "Admin, documents and reports"] },
       { title: "Week 5 · Your growth plan", points: ["Put it together for your business", "Q&A and reviews"] },
     ],
-    curriculumNote: "Proposed curriculum. Final schedule shared before the start date.",
+    curriculumNote: "The final week-by-week schedule is shared before the start date.",
     faqIds: ["coding", "recordings", "refund", "mini-vs-master"],
     tone: "amber",
     icon: "chart",
@@ -192,7 +193,7 @@ export const programs: Program[] = [
       { title: "Week 4 · Reports and ops", points: ["Weekly reports on autopilot", "Documents and data flows"] },
       { title: "Week 5 · Your workflow", points: ["Build one for your own work", "Q&A and reviews"] },
     ],
-    curriculumNote: "Proposed curriculum. Final schedule shared before the start date.",
+    curriculumNote: "The final week-by-week schedule is shared before the start date.",
     faqIds: ["coding", "recordings", "refund", "mini-vs-master"],
     tone: "mint",
     icon: "flow",

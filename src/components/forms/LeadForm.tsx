@@ -1,7 +1,7 @@
 "use client";
 import { useRouter } from "next/navigation";
 import { useId, useState, type FormEvent } from "react";
-import { bootcamp } from "@content/bootcamp";
+import { bootcamp, byDate } from "@content/bootcamp";
 import { site } from "@content/site";
 import { track } from "@/lib/analytics";
 import { buttonClass } from "@/components/ui/Button";
@@ -9,7 +9,7 @@ import { Icon } from "@/components/ui/Icons";
 
 type Kind = "bootcamp" | "waitlist" | "contact";
 const copy: Record<Kind, { cta: string; consent: string; done: string }> = {
-  bootcamp: { cta: "Register free", consent: "I agree to receive the session link and reminders by email and WhatsApp.", done: "" },
+  bootcamp: { cta: byDate(bootcamp.form.cta, bootcamp.form.ctaNoDate), consent: byDate(bootcamp.form.consent, bootcamp.form.consentNoDate), done: "" },
   waitlist: { cta: "Join the waitlist", consent: "I agree to be emailed when enrolment opens.", done: "You're on the waitlist. We'll email you as soon as enrolment opens." },
   contact: { cta: "Send message", consent: "I agree to be contacted about my message.", done: "Thanks! We've got your message and will reply by email." },
 };
