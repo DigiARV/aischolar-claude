@@ -82,3 +82,51 @@ Verified after A: 0 console errors, 0 broken links, no overflow 320–1920 px, 2
 9. **Bootcamp without a date.** Change the form heading to "Get the date first" and the CTA to "Notify me", until a date is set; switch back automatically when `startsAt` is filled. *Recommend: yes.*
 10. **Visual rhythm.** Break the uniform card grid mid-page: turn the "Who it's for" bento into a horizontal-scroll carousel on mobile and make "Stay current" a full-bleed dark band. *Recommend: optional, after 1–9.*
 11. **Social proof slot.** Add an empty-by-default testimonials section that renders only when real quotes (with name and consent) are added to `/content`. *Recommend: yes;* nothing shows until you have real ones.
+
+## B, revised after widening the benchmark (2026-12-18)
+
+B6 is done (commit 1518161): "About ₹55 a day. Less than a café coffee." The comparison is now with a café coffee (~₹200) and a food-delivery order (~₹400), which are everyday spends of the same kind.
+
+You asked to look beyond marketian.io and zerotoinfinitywithai.com, so the list below also draws on patterns from four groups:
+- Cohort-course platforms: Maven, Reforge, Section.
+- Premium education brands: MasterClass, Coursera.
+- Indian AI and upskilling sellers whose audience is first-time online buyers: GrowthSchool, Outskill, be10x, Scaler.
+- Product sites known for polish: Linear, Stripe, Framer.
+
+Nothing is copied. Each item takes a pattern and keeps it honest.
+
+### Original items, still pending
+1. **Hero offer line.** Recommend yes.
+2. **Sticky mobile CTA bar.** Recommend yes.
+3. **Hide ₹24,999** unless it was really charged. Recommend yes.
+4. **One refund rule for all paid programs.** Needs your rule.
+5. **Mini-program inclusions.** Needs your confirmation.
+7. **Rename "Proposed curriculum".** Recommend yes.
+8. **Draft legal text** for lawyer review. Recommend yes.
+9. **"Notify me" bootcamp until a date exists.** Recommend yes.
+10. **Visual rhythm** of the mid-page card grid. Optional.
+11. **Testimonials slot** that stays hidden until real quotes exist. Recommend yes.
+
+### New, from the wider benchmark
+12. **"What you'll build" gallery** (Reforge/Maven pattern: show outputs, not topics). Six cards, one per month: a prompt library, a weekly content calendar, a lead follow-up automation, your own AI assistant, and so on. Each is drawn as a small UI mock in the site's style. Buyers pay for outcomes they can picture. Recommend yes.
+13. **Credibility strip under the hero** (common in Indian upskilling sites, done quieter). One line: "Taught by Anuj Yadav · Ex-IBM · IIM alumnus · has worked with teams at IBM, Citi, HSBC, Goldman Sachs…". Plain text, no company logos, because logos imply endorsement. Recommend yes, once you confirm the wording "has worked with".
+14. **Certificate preview** (very common for Indian buyers, who often share certificates on LinkedIn). A clean visual of the certificate, labelled "Sample". Recommend yes, if you confirm the certificate exists and what it says.
+15. **Weekly schedule card** (Maven pattern: logistics remove doubt). "Saturday 2-hr live class · Sunday 2-hr lab · monthly Model Update", with times in IST. Recommend yes. Needs the actual times.
+16. **Free lead magnet** (Maven "lightning lesson" / Stripe-docs generosity). A free "10 prompts that save an hour a week" PDF in exchange for an email. This builds a list before payments are live. Recommend yes. I can write the PDF content.
+17. **WhatsApp "Ask a question" button** (standard on Indian course sites; first-time buyers want a human). A small floating button, shown only when a WhatsApp number is set. Recommend yes.
+18. **Premium details** (Linear/Stripe polish):
+    - a hero product moment: an animated "AI assistant answering an email" mock, replacing the abstract step cards;
+    - a dark section band for contrast;
+    - a subtle noise texture on tinted blocks.
+
+    Recommend yes for the hero mock, which is the biggest first-impression upgrade. The rest is optional.
+19. **Payment reassurance line**, shown once Razorpay is live: "Pay by UPI, card or net banking · secure checkout by Razorpay". Recommend: add it with the checkout link.
+
+Deliberately not recommended, although common on Indian course sites:
+- fake countdowns;
+- "only 3 seats left";
+- inflated "₹50,000 worth of bonuses" stacks;
+- ₹9 webinar funnels with aggressive upsells;
+- exit-intent pop-ups.
+
+These convert in the short term but damage the premium, honest brand you are building.
