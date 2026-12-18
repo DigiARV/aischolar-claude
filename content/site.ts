@@ -15,7 +15,7 @@ export const site = {
     communityChannel: "", // TODO: free WhatsApp channel link
     bootcampGroup: "", // TODO: bootcamp WhatsApp group link
   },
-  /** Intro video. Leave empty to show the "coming soon" placeholder. YouTube or Vimeo embed URL. */
+  /** Intro video. Leave empty to hide the video section. YouTube or Vimeo embed URL. */
   introVideoUrl: "",
   socials: [
     { label: "Instagram", url: "", icon: "instagram" },

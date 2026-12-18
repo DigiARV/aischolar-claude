@@ -29,7 +29,7 @@ export default function About() {
                   <span className="mx-auto grid size-32 place-items-center rounded-full border-2 border-ink bg-amber font-display text-5xl font-extrabold">AY</span>
                   <p className="mt-4 font-display text-2xl font-extrabold">{f.name}</p>
                   <p className="text-sm font-semibold">{f.role}</p>
-                  <p className="mt-2 text-xs text-muted">Photo coming soon</p>
+                  {f.credentials && <p className="mt-2 inline-block rounded-full border-2 border-ink bg-tint-mint px-2.5 py-0.5 text-xs font-bold">{f.credentials}</p>}
                 </div>
               )}
             </div>
