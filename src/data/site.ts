@@ -7,7 +7,7 @@ export const site = {
   tagline: "Learn AI. Master Marketing. Build What's Next.",
   description:
     "Practical AI, marketing and business education that helps people turn knowledge into real-world skills.",
-  url: (process.env.NEXT_PUBLIC_SITE_URL || "https://stepupwithai.com").replace(/\/$/, ""),
+  url: (process.env.NEXT_PUBLIC_SITE_URL || "https://www.stepupwithai.com").replace(/\/$/, ""),
   locale: "en_IN",
   currency: "INR" as const,
   contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "",
