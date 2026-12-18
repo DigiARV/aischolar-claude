@@ -6,7 +6,7 @@ Everything here is a placeholder or an assumption. Nothing on the site invents t
 - [ ] **Lead capture**: set `LEAD_PROVIDER` (+ its keys) on Vercel, or forms show "Sign-ups aren't connected yet". See README → Lead capture.
 - [ ] **Bootcamp date**: `content/bootcamp.ts` → `startsAt` (ISO date). The countdown appears only when this is set.
 - [ ] **WhatsApp links**: `content/site.ts` → `whatsapp.communityChannel` and `whatsapp.bootcampGroup`.
-- [ ] **Legal pages**: `content/legal.ts`: privacy, terms, refund are drafts with `[TODO …]` lines. Get them reviewed.
+- [ ] **Legal pages**: `content/legal.ts` now has plain-English drafts (privacy, terms, refund). Before taking payments: (1) have a lawyer review them; (2) add your legal entity name, registered address and a grievance officer name (Indian e-commerce and data-protection rules expect these); (3) confirm the refund timings (reply within 2 working days, refund within 7 working days) and the 7-day Master Class refund; (4) set the mini-program refund rule before they go on sale.
 - [ ] **Original price**: ₹24,999 is now hidden (`showOriginalPrice: false` in `content/programs.ts`). Turn it back on only if the Master Class was genuinely sold at that price.
 - [ ] **Checkout links**: `NEXT_PUBLIC_CHECKOUT_*` env vars (Razorpay etc.). Blank = the buy button reads "Join the waitlist" and opens a waitlist form; once set it reads "Enroll now" / "Join the Master Class".
 
