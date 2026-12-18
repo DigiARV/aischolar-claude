@@ -17,7 +17,7 @@ export const instructors: Instructor[] = [
     id: "anuj-yadav",
     name: "Anuj Yadav",
     role: "Founder & Lead Instructor",
-    bio: "Anuj founded AI Scholar to make practical AI, digital marketing and business skills easier to learn and easier to apply. [Editable placeholder: replace with your own verified introduction.]",
+    bio: "Anuj founded Step Up With AI to make practical AI, digital marketing and business skills easier to learn and easier to apply. [Editable placeholder: replace with your own verified introduction.]",
     philosophy:
       "Learning sticks when you use it. Every lesson should end with something you can try on a real task, and every tool should be taught alongside the judgement to use it well.",
     expertise: ["Artificial intelligence & AI tools", "Digital marketing", "Business growth", "Entrepreneurship", "Content & personal branding"],

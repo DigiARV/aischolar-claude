@@ -92,7 +92,7 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
             <h2 id="instructor" className="text-xl font-semibold text-heading">Your instructor</h2>
             <p className="mt-3 font-semibold text-heading">{instructor.name} <span className="font-normal text-body">· {instructor.role}</span></p>
             <p className="mt-2 text-sm leading-relaxed">{instructor.philosophy}</p>
-            <Link href="/about" className="mt-3 inline-block text-sm font-semibold text-violet-deep hover:underline">More about AI Scholar</Link>
+            <Link href="/about" className="mt-3 inline-block text-sm font-semibold text-violet-deep hover:underline">More about Step Up With AI</Link>
           </section>
         </div>
 

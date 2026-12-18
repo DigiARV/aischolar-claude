@@ -27,7 +27,7 @@ export function LeadForm({
   withMessage = false,
   withName = true,
   cta = "Notify me",
-  consentText = "I agree to receive emails from AI Scholar about courses and learning resources. I can unsubscribe at any time.",
+  consentText = "I agree to receive emails from Step Up With AI about courses and learning resources. I can unsubscribe at any time.",
   successTitle = "You're on the list",
 }: Props) {
   const id = useId();

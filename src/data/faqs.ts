@@ -28,7 +28,7 @@ export const faqs = [
     a: "Certificate policy hasn't been finalised. We'll state clearly on each course page whether a certificate is offered and what it represents.",
   },
   {
-    q: "How can I contact AI Scholar?",
+    q: "How can I contact Step Up With AI?",
     a: "Use the contact page to send us a message. Our contact details are listed there once confirmed.",
   },
 ];

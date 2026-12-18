@@ -6,7 +6,7 @@ import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata({
   title: "Explore Courses",
-  description: "Browse proposed AI, digital marketing and business courses from AI Scholar. Search by category, level and format, and join a waitlist.",
+  description: "Browse proposed AI, digital marketing and business courses from Step Up With AI. Search by category, level and format, and join a waitlist.",
   path: "/courses",
 });
 

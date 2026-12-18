@@ -21,7 +21,7 @@ export function FounderSection() {
             <p className="mt-6 rounded-2xl border border-dashed border-saffron bg-butter p-4 text-sm text-[#6b4700]">Placeholder: verified experience and credentials will be added before launch (edit <code>src/data/instructors.ts</code>).</p>
           )}
           <div className="mt-7 flex flex-wrap gap-3">
-            <Button href="/about" variant="secondary">About AI Scholar</Button>
+            <Button href="/about" variant="secondary">About Step Up With AI</Button>
             {a.links.map((l) => (<Button key={l.label} href={l.url} variant="ghost">{l.label}</Button>))}
           </div>
         </Reveal>

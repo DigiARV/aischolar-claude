@@ -10,19 +10,18 @@ export function LogoMark({ size = 32 }: { size?: number }) {
         </linearGradient>
       </defs>
       <rect width="40" height="40" rx="11" fill="url(#lm)" />
-      <path d="M12 29 20 11l8 18" stroke="#070b1a" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" fill="none" />
-      <path d="M15.2 23.5h9.6" stroke="#070b1a" strokeWidth="3.2" strokeLinecap="round" />
-      <circle cx="20" cy="11" r="2.6" fill="#fff" />
+      <path d="M10 29h7.5v-7H25v-7h5" stroke="#fff" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+      <circle cx="30" cy="9.500" r="2.600" fill="#fff" />
     </svg>
   );
 }
 
 export function Logo({ dark = true }: { dark?: boolean }) {
   return (
-    <Link href="/" className="inline-flex items-center gap-2.5" aria-label="AI Scholar home">
+    <Link href="/" className="inline-flex items-center gap-2.5" aria-label="Step Up With AI home">
       <LogoMark />
       <span className={`text-lg font-semibold tracking-tight ${dark ? "text-white" : "text-heading"}`}>
-        AI <span className="font-normal opacity-80">Scholar</span>
+        Step Up <span className="font-normal opacity-80">With AI</span>
       </span>
     </Link>
   );

@@ -4,7 +4,7 @@ import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata({
   title: "Learning Paths",
-  description: "Not sure where to start? Choose your goal and see a suggested sequence of AI, marketing and business courses from AI Scholar.",
+  description: "Not sure where to start? Choose your goal and see a suggested sequence of AI, marketing and business courses from Step Up With AI.",
   path: "/learning-paths",
 });
 

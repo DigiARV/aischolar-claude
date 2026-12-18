@@ -16,7 +16,7 @@ export function Principles() {
   return (
     <section className="py-20 sm:py-28">
       <Container>
-        <SectionHeading eyebrow="Why AI Scholar" title={<>How we design <em>every course</em></>} lead="Knowing about AI isn't the goal. Using it well on your own work is. Four principles guide what we build." />
+        <SectionHeading eyebrow="Why Step Up With AI" title={<>How we design <em>every course</em></>} lead="Knowing about AI isn't the goal. Using it well on your own work is. Four principles guide what we build." />
         <div className="mt-12 grid gap-6 lg:grid-cols-[0.8fr_1.2fr]">
           <div role="tablist" aria-orientation="vertical" aria-label="Our principles" className="flex gap-2 overflow-x-auto lg:flex-col lg:overflow-visible">
             {items.map((it, n) => (

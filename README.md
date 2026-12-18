@@ -1,6 +1,6 @@
-# AI Scholar
+# Step Up With AI
 
-Marketing + course-discovery website for AI Scholar. Design language: warm ivory, serif display headlines, soft hairline cards, violet + coral accents. Interactive sections: skill-map explorer, level-tabbed course grid, two-step path wizard, principles tabs, prompt-anatomy lesson preview. Next.js (App Router) · TypeScript · Tailwind CSS v4. No animation or UI libraries.
+Marketing + course-discovery website for Step Up With AI. Design language: warm ivory, serif display headlines, soft hairline cards, violet + coral accents. Interactive sections: skill-map explorer, level-tabbed course grid, two-step path wizard, principles tabs, prompt-anatomy lesson preview. Next.js (App Router) · TypeScript · Tailwind CSS v4. No animation or UI libraries.
 
 ## Run
 

@@ -5,7 +5,7 @@ import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata({
   title: "Contact",
-  description: "Get in touch with AI Scholar with questions about courses, learning paths or collaboration.",
+  description: "Get in touch with Step Up With AI with questions about courses, learning paths or collaboration.",
   path: "/contact",
 });
 
@@ -16,7 +16,7 @@ export default function ContactPage() {
       <section className="py-14 sm:py-20">
         <Container className="grid gap-10 lg:grid-cols-[1.3fr_1fr]">
           <div className="chunk rounded-card bg-white p-6 sm:p-8">
-            <LeadForm source="contact" withMessage cta="Send message" consentText="I agree to AI Scholar contacting me about this message." successTitle="Message received" />
+            <LeadForm source="contact" withMessage cta="Send message" consentText="I agree to Step Up With AI contacting me about this message." successTitle="Message received" />
           </div>
           <div className="space-y-4 text-sm">
             <h2 className="text-lg font-semibold text-heading">Other ways to reach us</h2>

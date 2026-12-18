@@ -3,11 +3,11 @@
  * Anything left empty is hidden in the UI rather than shown as a dead link.
  */
 export const site = {
-  name: "AI Scholar",
+  name: "Step Up With AI",
   tagline: "Learn AI. Master Marketing. Build What's Next.",
   description:
     "Practical AI, marketing and business education that helps people turn knowledge into real-world skills.",
-  url: (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000").replace(/\/$/, ""),
+  url: (process.env.NEXT_PUBLIC_SITE_URL || "https://stepupwithai.com").replace(/\/$/, ""),
   locale: "en_IN",
   currency: "INR" as const,
   contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "",

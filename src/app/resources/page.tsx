@@ -6,7 +6,7 @@ import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata({
   title: "Resources",
-  description: "Free AI tutorials, marketing guides, business playbooks and templates from AI Scholar. The library is being built; join the list for launches.",
+  description: "Free AI tutorials, marketing guides, business playbooks and templates from Step Up With AI. The library is being built; join the list for launches.",
   path: "/resources",
 });
 

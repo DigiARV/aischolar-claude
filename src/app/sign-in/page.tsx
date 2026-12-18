@@ -5,7 +5,7 @@ import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata({
   title: "Sign In",
-  description: "Student accounts and the learning dashboard are coming soon to AI Scholar.",
+  description: "Student accounts and the learning dashboard are coming soon to Step Up With AI.",
   path: "/sign-in",
 });
 
