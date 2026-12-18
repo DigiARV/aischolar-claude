@@ -18,6 +18,7 @@ import { Comparison } from "@/components/sections/Comparison";
 import { Community } from "@/components/sections/Community";
 import { FoundersTeaser } from "@/components/sections/FoundersTeaser";
 import { FaqSection } from "@/components/sections/FaqSection";
+import { FreeGuide } from "@/components/sections/FreeGuide";
 import { ClosingBanner } from "@/components/sections/ClosingBanner";
 
 export const metadata = pageMetadata({ title: `${site.name}: AI you can actually use`, description: site.description, path: "/" });
@@ -42,6 +43,7 @@ export default function Home() {
       <Testimonials />
       <Community />
       <FoundersTeaser />
+      <FreeGuide />
       <FaqSection />
       <ClosingBanner />
     </>

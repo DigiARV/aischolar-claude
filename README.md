@@ -32,6 +32,9 @@ All copy and data lives in `/content`. You rarely need to touch `src/`.
 | `content/faq.ts` | All FAQs (`home: true` = shown on the home page) |
 | `content/quiz.ts` | The 4-question program quiz and its results |
 | `content/tools.ts` | Tool logos in the moving shelf and the "With AI you can…" phrases |
+| `content/builds.ts` | "What you'll build": one output per Master Class month |
+| `content/testimonials.ts` | Real, consented testimonials only. Empty = section hidden |
+| `content/guide.ts` | Free prompt guide (lead magnet): copy, prompts, PDF path |
 | `content/legal.ts` | Privacy, terms and refund text (drafts; get them reviewed) |
 
 `content/TODO.md` lists every placeholder still to fill before launch.
@@ -39,6 +42,8 @@ All copy and data lives in `/content`. You rarely need to touch `src/`.
 Useful switches:
 - **Bootcamp countdown** only appears once `bootcamp.startsAt` has a real date (ISO, e.g. `"2027-01-18T11:00:00+05:30"`).
 - **WhatsApp buttons** appear only when `site.whatsapp.*` has a link.
+- **WhatsApp "Ask a question"**: set `site.whatsapp.chatNumber` (with country code). Empty = hidden.
+- **Free guide PDF**: edit `content/guide.ts`, then rebuild the PDF with `node scripts/build-guide.mjs` (needs Playwright + Chromium; see the script header).
 - **Intro video**: set `site.introVideoUrl` to a YouTube or Vimeo **embed** URL (e.g. `https://www.youtube.com/embed/VIDEO_ID`).
 - **Founder photo**: put the image in `/public` and set `photo` in `content/founders.ts`.
 - **Original price** (₹24,999 struck through) shows only while `showOriginalPrice: true`. Keep it only if that price was genuinely charged.
@@ -52,7 +57,7 @@ See `.env.example`. Summary:
 | `NEXT_PUBLIC_SITE_URL` | Canonical URL (default `https://www.stepupwithai.com`) |
 | `LEAD_PROVIDER` | `sheets`, `brevo`, `webhook` or `none` |
 | `GOOGLE_SHEETS_WEBHOOK_URL` | Apps Script web-app URL (sheets) |
-| `BREVO_API_KEY`, `BREVO_LIST_ID_BOOTCAMP/WAITLIST/CONTACT` | Brevo contact lists |
+| `BREVO_API_KEY`, `BREVO_LIST_ID_BOOTCAMP/WAITLIST/CONTACT/GUIDE` | Brevo contact lists |
 | `LEAD_WEBHOOK_URL` | Any JSON webhook (Zapier/Make/n8n) |
 | `NEXT_PUBLIC_CHECKOUT_*` | Payment link per program (https). Blank → waitlist form |
 | `NEXT_PUBLIC_GA4_ID`, `NEXT_PUBLIC_META_PIXEL_ID` | Analytics (blank → not loaded) |
@@ -64,7 +69,7 @@ After changing env vars on Vercel, redeploy so they take effect.
 Forms post to `/api/lead`, which validates, rate-limits (8 per 10 min per IP), drops bots via a hidden honeypot field, then hands the lead to the provider in `LEAD_PROVIDER`. Each lead is JSON:
 
 ```json
-{ "kind": "bootcamp|waitlist|contact", "name": "", "email": "", "whatsapp": "", "role": "",
+{ "kind": "bootcamp|waitlist|contact|guide", "name": "", "email": "", "whatsapp": "", "role": "",
   "program": "", "message": "", "consent": true, "source": "/page", "createdAt": "ISO date" }
 ```
 
@@ -93,7 +98,7 @@ No payment flow is built in. Each program's "Enroll" button opens its `NEXT_PUBL
 
 ## Analytics events
 
-With GA4/Pixel set: `cta_click` (any element with `data-track`), `scroll_depth` (25/50/75/100), `quiz_complete`, `bootcamp_signup`, `waitlist_signup`, `contact_submit`.
+With GA4/Pixel set: `cta_click` (any element with `data-track`), `scroll_depth` (25/50/75/100), `quiz_complete`, `bootcamp_signup`, `waitlist_signup`, `contact_submit`, `guide_signup`.
 
 ## SEO
 

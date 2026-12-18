@@ -29,7 +29,7 @@ async function postJson(url: string | undefined, lead: Lead): Promise<SaveResult
 
 async function brevo(lead: Lead): Promise<SaveResult> {
   const key = process.env.BREVO_API_KEY;
-  const list = { bootcamp: process.env.BREVO_LIST_ID_BOOTCAMP, waitlist: process.env.BREVO_LIST_ID_WAITLIST, contact: process.env.BREVO_LIST_ID_CONTACT }[lead.kind];
+  const list = { bootcamp: process.env.BREVO_LIST_ID_BOOTCAMP, waitlist: process.env.BREVO_LIST_ID_WAITLIST, contact: process.env.BREVO_LIST_ID_CONTACT, guide: process.env.BREVO_LIST_ID_GUIDE }[lead.kind];
   if (!key || !list) return { ok: false, reason: "not_configured" };
   const res = await fetch("https://api.brevo.com/v3/contacts", {
     method: "POST",

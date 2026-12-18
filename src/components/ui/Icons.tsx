@@ -10,6 +10,7 @@ export const icons = {
   cap: "M3 9l9-4 9 4-9 4zM7 11v4c0 1.5 2.2 3 5 3s5-1.5 5-3v-4M21 9v5",
   briefcase: "M4 8h16v11H4zM9 8V5h6v3M4 13h16",
   check: "M5 12.5l4.5 4.5L19 7",
+  download: "M12 4v11m-5-5 5 5 5-5M5 20h14",
   x: "M6 6l12 12M18 6 6 18",
   chevron: "M6 9l6 6 6-6",
   calendar: "M7 3v3m10-3v3M4 8h16M5 5h14v15H5z",

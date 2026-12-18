@@ -1,4 +1,4 @@
-export type LeadKind = "bootcamp" | "waitlist" | "contact";
+export type LeadKind = "bootcamp" | "waitlist" | "contact" | "guide";
 export interface Lead {
   kind: LeadKind;
   name: string;
@@ -20,7 +20,7 @@ export const isPhone = (p: string) => /^\+?[0-9\s-]{8,16}$/.test(p);
 export function parseLead(body: Record<string, unknown>): { lead?: Lead; errors?: Record<string, string> } {
   const kind = str(body.kind) as LeadKind;
   const errors: Record<string, string> = {};
-  if (!["bootcamp", "waitlist", "contact"].includes(kind)) errors.kind = "Unknown form.";
+  if (!["bootcamp", "waitlist", "contact", "guide"].includes(kind)) errors.kind = "Unknown form.";
   const lead: Lead = {
     kind,
     name: str(body.name, 80),

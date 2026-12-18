@@ -3,15 +3,17 @@ import { useRouter } from "next/navigation";
 import { useId, useState, type FormEvent } from "react";
 import { bootcamp, byDate } from "@content/bootcamp";
 import { site } from "@content/site";
+import { guide } from "@content/guide";
 import { track } from "@/lib/analytics";
 import { buttonClass } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icons";
 
-type Kind = "bootcamp" | "waitlist" | "contact";
+type Kind = "bootcamp" | "waitlist" | "contact" | "guide";
 const copy: Record<Kind, { cta: string; consent: string; done: string }> = {
   bootcamp: { cta: byDate(bootcamp.form.cta, bootcamp.form.ctaNoDate), consent: byDate(bootcamp.form.consent, bootcamp.form.consentNoDate), done: "" },
   waitlist: { cta: "Join the waitlist", consent: "I agree to be emailed when enrolment opens.", done: "You're on the waitlist. We'll email you as soon as enrolment opens." },
   contact: { cta: "Send message", consent: "I agree to be contacted about my message.", done: "Thanks! We've got your message and will reply by email." },
+  guide: { cta: guide.cta, consent: guide.consent, done: guide.done },
 };
 
 const field = "mt-1.5 block w-full rounded-xl border-2 border-ink bg-surface px-4 py-3 text-base outline-none transition-shadow focus:shadow-brut-sm aria-[invalid=true]:border-coral";
@@ -32,7 +34,7 @@ export function LeadForm({ kind, program, source }: { kind: Kind; program?: stri
       const res = await fetch("/api/lead", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
       const json = await res.json().catch(() => ({}));
       if (res.ok) {
-        track(kind === "bootcamp" ? "bootcamp_signup" : kind === "waitlist" ? "waitlist_signup" : "contact_submit", { program: program || "", role: String(data.role || "") });
+        track(kind === "bootcamp" ? "bootcamp_signup" : kind === "waitlist" ? "waitlist_signup" : kind === "guide" ? "guide_signup" : "contact_submit", { program: program || "", role: String(data.role || "") });
         if (kind === "bootcamp") { router.push("/bootcamp/thank-you"); return; }
         setStatus("done");
         return;
@@ -48,7 +50,10 @@ export function LeadForm({ kind, program, source }: { kind: Kind; program?: stri
     return (
       <div role="status" className="box flex items-start gap-3 bg-tint-mint p-5">
         <span className="grid size-10 shrink-0 place-items-center rounded-full border-2 border-ink bg-mint"><Icon name="check" className="size-5" /></span>
-        <p className="font-semibold">{copy[kind].done}</p>
+        <div>
+          <p className="font-semibold">{copy[kind].done}</p>
+          {kind === "guide" && <GuideDownload />}
+        </div>
       </div>
     );
 
@@ -85,11 +90,22 @@ export function LeadForm({ kind, program, source }: { kind: Kind; program?: stri
       <div aria-live="polite">
         {status === "not_configured" && (
           <p className="rounded-xl border-2 border-dashed border-ink bg-tint-amber p-3 text-sm font-semibold">
-            Sign-ups aren&apos;t connected yet, so nothing was saved. Please email us at <a className="tap underline" href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a> ({site.contactEmail}).
+            Sign-ups aren&apos;t connected yet, so nothing was saved. Please email us at <a className="tap underline" href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>.
+            {kind === "guide" && <> You can still download the guide below.</>}
           </p>
         )}
+        {status === "not_configured" && kind === "guide" && <GuideDownload />}
         {status === "error" && <p className="text-sm font-semibold text-[#b42318]">Something went wrong. Please try again, or email {site.contactEmail}.</p>}
       </div>
     </form>
+  );
+}
+
+/** Direct download for the free guide (shown after sign-up). */
+function GuideDownload() {
+  return (
+    <a href={guide.file} download className={buttonClass("dark", "md", "mt-3")} data-track="guide_download">
+      <Icon name="download" className="size-5" />{guide.downloadLabel}
+    </a>
   );
 }

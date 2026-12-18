@@ -7,7 +7,7 @@ Everything here is a placeholder or an assumption. Nothing on the site invents t
 - [ ] **Bootcamp date**: `content/bootcamp.ts` → `startsAt` (ISO date). The countdown appears only when this is set.
 - [ ] **WhatsApp links**: `content/site.ts` → `whatsapp.communityChannel` and `whatsapp.bootcampGroup`.
 - [ ] **Legal pages**: `content/legal.ts`: privacy, terms, refund are drafts with `[TODO …]` lines. Get them reviewed.
-- [ ] **Original price**: `content/programs.ts` → `showOriginalPrice`. Keep ₹24,999 struck through only if the Master Class was genuinely sold at that price; otherwise set to `false`.
+- [ ] **Original price**: ₹24,999 is now hidden (`showOriginalPrice: false` in `content/programs.ts`). Turn it back on only if the Master Class was genuinely sold at that price.
 - [ ] **Checkout links**: `NEXT_PUBLIC_CHECKOUT_*` env vars (Razorpay etc.). Blank = the buy button reads "Join the waitlist" and opens a waitlist form; once set it reads "Enroll now" / "Join the Master Class".
 
 ## Founder
@@ -23,6 +23,10 @@ Everything here is a placeholder or an assumption. Nothing on the site invents t
 - [ ] **FAQ** (`content/faq.ts`): confirm recording access for mini programs, and whether Hindi/Hinglish is supported (see the `TODO(confirm)` comments; nothing is shown to visitors until you add it).
 - [ ] **Live sessions** (`content/sessions.ts`): dates for all sessions; session 2 guest name, role and topics. Session 2 is hidden on the site until you fill it in and remove `placeholder: true`. The "UP NEXT" pulse badge appears only once session 1 has a date.
 - [ ] **Community chat mock**: sample messages are labelled as samples; replace with real ones (with permission) later if you like.
+
+## Optional, hidden until filled
+- [ ] WhatsApp "Ask a question" number: `content/site.ts` → `whatsapp.chatNumber`.
+- [ ] Testimonials: `content/testimonials.ts` (real quotes with written permission only).
 
 ## Media and accounts
 - [ ] Intro video: `content/site.ts` → `introVideoUrl` (YouTube/Vimeo embed URL). The video section is hidden until this is set.
