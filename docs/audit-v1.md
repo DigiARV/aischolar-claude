@@ -130,3 +130,39 @@ Deliberately not recommended, although common on Indian course sites:
 - exit-intent pop-ups.
 
 These convert in the short term but damage the premium, honest brand you are building.
+
+## Step 5: re-audit after A + approved B (2026-12-18)
+
+Approved B items built: B1, B2, B3, B6, B7, B8, B9, B11, B12, B16, B17 and B18. Each has a before/after image in `docs/audit/b/`. Not built (waiting on you): B4, B5, B10, B13, B14, B15 and B19.
+
+### Same checks as Step 1
+| Check | Before | After |
+|---|---|---|
+| Console errors | 0 | 0 |
+| Broken links / 404s | 0 | 0 |
+| Horizontal scroll, 320–1920 px | none | none |
+| Tap targets under 44 px (375 px) | 15–23 per page | 0 real ones (the remaining flags are the hidden skip link and checkboxes whose label is clickable) |
+| Visible placeholders | `[ADD]`, `[CONFIRM]`, `[TODO]`, "coming soon", draft banners | none. Only the honest "Date to be announced" for the bootcamp |
+| Interaction tests | 27/27 | 27/27 |
+| Lighthouse mobile | 99–100 on every route | Home 97/100/100/100; all other routes 99–100 / 100 / 100 / 100 |
+| LCP / CLS (home) | 0.9 s / 0 | 0.9 s / 0 |
+| TBT (home) | 80–90 ms | 190 ms (hero animation plus more sections; still well inside "good") |
+| JS transferred (home) | 246 KB | 248 KB |
+| Home length at 375 px | ~18,200 px | ~19,900 px (+2 sections; the sticky bar keeps a CTA one tap away) |
+
+### Scores
+| # | Area | Before | After | Why it moved, or didn't |
+|---|---|---|---|---|
+| 1 | First impression | 6 | 8 | The hero now states the offer and price and shows AI doing a real task. Not 9: there's still no face or video, so the brand is unknown in the first 3 seconds. |
+| 2 | Visual design | 7 | 8 | The hero product moment and the build mocks break up the card grid. Still card-heavy mid-page (B10 not done). |
+| 3 | Brand & copy | 7 | 8 | Fair cost comparison, no "Proposed", buttons say what they do. |
+| 4 | Motion & graphics | 7 | 8 | The hero animation is purposeful, the broken progress line is fixed, everything is static under reduced motion. Home TBT rose. |
+| 5 | Conversion | 4 | 6 | Sticky phone bar, lead magnet, honest CTAs, clear refund. Capped by no checkout, no testimonials and no bootcamp date. |
+| 6 | Mobile | 6 | 8 | Sticky bar, 44 px targets, comparison table fits 320 px. The home page is long. |
+| 7 | Performance | 9 | 9 | 97–100. Home TBT went from 80 to 190 ms. |
+| 8 | Accessibility | 8 | 9 | Tap targets fixed, reduced motion respected, labelled forms. |
+| 9 | SEO | 8 | 9 | Specific meta on every page, schema intact. |
+| 10 | Trust & legal | 3 | 6 | Real legal text, honest price, clear refund. Missing: lawyer review, legal entity/address, grievance officer, founder photo, testimonials. |
+| 11 | Content integrity | 5 | 9 | Nothing invented, nothing placeholder visible. |
+
+**Verdict:** credible and well built, but not ready to take money until checkout, the legal entity details, a lawyer's review and a bootcamp date are in place.
